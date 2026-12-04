@@ -1,110 +1,37 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
-const DahamNavBar = () => {
+const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
-
   const handleLogout = () => {
-    localStorage.removeItem("authToken"); // Remove token from localStorage
-    navigate("/login"); // Redirect to login page
+    localStorage.removeItem("token");
+    localStorage.removeItem("authToken");
+    navigate("/login");
   };
 
   return (
-    <nav className="bg-[#16423C]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex-shrink-0 flex items-center">
-            <a href="/tools_home" className="text-[#E9EFEC] font-bold text-2xl">
-              Rentify
-            </a>
-          </div>
-          <div className="flex items-center">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              type="button"
-              className="inline-flex items-center justify-center p-2 rounded-md text-[#C4DAD2] hover:text-white hover:bg-[#6A9C89] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white sm:hidden"
-            >
-              <svg
-                className="h-6 w-6"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                {isOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M4 6h16M4 12h16m-7 6h7"
-                  />
-                )}
-              </svg>
-            </button>
-          </div>
-          <div className="hidden sm:flex space-x-4 items-center">
-            <a
-              href="/booking"
-              className="text-[#C4DAD2] hover:text-white font-medium px-3 py-2 text-lg"
-            >
-              My rentals
-            </a>
-            <button
-              onClick={handleLogout}
-              className="text-[#C4DAD2] hover:text-white font-medium px-3 py-2 text-lg"
-            >
-              Logout
-            </button>
-          </div>
+    <header className="sticky top-0 z-40 border-b border-[#e7eeea] bg-white/90 backdrop-blur-xl">
+      <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 md:px-10">
+        <Link to="/tools_home" className="flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#176b50] text-xl font-extrabold text-white shadow-lg shadow-emerald-900/15">R</span>
+          <span className="font-['Manrope'] text-[22px] font-extrabold tracking-tight text-[#18392f]">rentify<span className="text-[#2d9b70]">.</span></span>
+        </Link>
+        <div className="hidden items-center gap-8 md:flex">
+          <Link to="/tools_home" className="text-sm font-semibold text-[#315247] transition hover:text-[#16835b]">Explore equipment</Link>
+          <Link to="/booking" className="text-sm font-semibold text-[#315247] transition hover:text-[#16835b]">My bookings</Link>
+          <button onClick={handleLogout} className="rounded-xl border border-[#dce8e2] px-5 py-2.5 text-sm font-bold text-[#315247] transition hover:border-[#176b50] hover:bg-[#f0f8f4]">Sign out</button>
         </div>
-      </div>
-
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="sm:hidden px-2 pt-2 pb-3 space-y-1">
-          <a
-            href="#home"
-            className="text-[#C4DAD2] hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-          >
-            Home
-          </a>
-          <a
-            href="#tools"
-            className="text-[#C4DAD2] hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-          >
-            Tools
-          </a>
-          <a
-            href="#about"
-            className="text-[#C4DAD2] hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-          >
-            About
-          </a>
-          <a
-            href="#contact"
-            className="text-[#C4DAD2] hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-          >
-            Contact
-          </a>
-          <button
-            onClick={handleLogout}
-            className="text-[#C4DAD2] hover:text-white block w-full text-left px-3 py-2 rounded-md text-base font-medium"
-          >
-            Logout
-          </button>
+        <button onClick={() => setIsOpen(!isOpen)} className="rounded-xl border border-[#dce8e2] px-3 py-2 text-sm font-bold text-[#315247] md:hidden" aria-label="Toggle menu">{isOpen ? "Close" : "Menu"}</button>
+      </nav>
+      {isOpen && <div className="border-t border-[#e7eeea] bg-white px-5 py-4 md:hidden">
+        <div className="flex flex-col gap-4">
+          <Link onClick={() => setIsOpen(false)} to="/tools_home" className="font-semibold text-[#315247]">Explore equipment</Link>
+          <Link onClick={() => setIsOpen(false)} to="/booking" className="font-semibold text-[#315247]">My bookings</Link>
+          <button onClick={handleLogout} className="text-left font-semibold text-[#b34d4d]">Sign out</button>
         </div>
-      )}
-    </nav>
+      </div>}
+    </header>
   );
 };
-
-export default DahamNavBar;
+export default Navbar;
