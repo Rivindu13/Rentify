@@ -13,7 +13,7 @@ import Tool_booking from "./pages/Tool_booking";
 
 const App = () => {
   return (
-    <Router>
+    <Router basename="/Rentify">
       <Routes>
         <Route path="/" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />
